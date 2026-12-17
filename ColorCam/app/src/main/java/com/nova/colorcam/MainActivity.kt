@@ -689,15 +689,15 @@ class MainActivity : AppCompatActivity() {
         val b = CaptureRequestOptions.Builder()
         if (mode == Mode.PRO) {
             if (proIso != null || proShutter != null) {
-                b.setCaptureRequest(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_OFF)
-                b.setCaptureRequest(CaptureRequest.SENSOR_SENSITIVITY, proIso ?: 100)
-                b.setCaptureRequest(CaptureRequest.SENSOR_EXPOSURE_TIME, proShutter ?: 16_666_667L)
+                b.setCaptureRequestOption(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_OFF)
+                b.setCaptureRequestOption(CaptureRequest.SENSOR_SENSITIVITY, proIso ?: 100)
+                b.setCaptureRequestOption(CaptureRequest.SENSOR_EXPOSURE_TIME, proShutter ?: 16_666_667L)
             }
             if (proFocus != null) {
-                b.setCaptureRequest(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_OFF)
-                b.setCaptureRequest(CaptureRequest.LENS_FOCUS_DISTANCE, proFocus!!)
+                b.setCaptureRequestOption(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_OFF)
+                b.setCaptureRequestOption(CaptureRequest.LENS_FOCUS_DISTANCE, proFocus!!)
             }
-            b.setCaptureRequest(CaptureRequest.CONTROL_AWB_MODE, wbModes[wbIdx].second)
+            b.setCaptureRequestOption(CaptureRequest.CONTROL_AWB_MODE, wbModes[wbIdx].second)
         }
         Camera2CameraControl.from(cam.cameraControl).setCaptureRequestOptions(b.build())
     }
@@ -772,9 +772,9 @@ class MainActivity : AppCompatActivity() {
         val t = min(want, max(brightMax, tR.lower))
         val iso = (product * 2.0 / t).roundToInt().coerceIn(iR.lower, iR.upper)
         val b = CaptureRequestOptions.Builder()
-        b.setCaptureRequest(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_OFF)
-        b.setCaptureRequest(CaptureRequest.SENSOR_EXPOSURE_TIME, t)
-        b.setCaptureRequest(CaptureRequest.SENSOR_SENSITIVITY, iso)
+        b.setCaptureRequestOption(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_OFF)
+        b.setCaptureRequestOption(CaptureRequest.SENSOR_EXPOSURE_TIME, t)
+        b.setCaptureRequestOption(CaptureRequest.SENSOR_SENSITIVITY, iso)
         Camera2CameraControl.from(cam.cameraControl).setCaptureRequestOptions(b.build())
         nightBusy = true
         countdown.textSize = 30f
